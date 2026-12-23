@@ -1,0 +1,29 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>계산 방법 | 丕刀卜己卜人丨廿卜 블로그</title><meta name="description" content="24시간 가격 범위와 도달 확률을 어떻게 계산하고 검증하는지 설명합니다."><meta name="robots" content="index,follow,max-image-preview:large"><meta property="og:type" content="website"><meta property="og:title" content="계산 방법"><meta property="og:description" content="24시간 가격 범위와 도달 확률을 어떻게 계산하고 검증하는지 설명합니다."><meta property="og:url" content="https://cassmania.github.io/method/"><meta property="og:image" content="https://cassmania.github.io/og/home.png"><meta property="og:site_name" content="丕刀卜己卜人丨廿卜 블로그"><meta property="og:locale" content="ko_KR"><meta name="twitter:card" content="summary_large_image"><link rel="canonical" href="https://cassmania.github.io/method/"><link rel="alternate" type="application/rss+xml" title="丕刀卜己卜人丨廿卜 블로그" href="/rss.xml"><link rel="icon" href="/icon.svg" type="image/svg+xml"><link rel="stylesheet" href="/style.css"><script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","inLanguage":"ko","name":"계산 방법","publisher":{"@type":"Organization","name":"丕刀卜己卜人丨廿卜 블로그","url":"https://cassmania.github.io/about/"},"url":"https://cassmania.github.io/method/"}]}</script></head><body><a class="skip" href="#main">본문으로 건너뛰기</a><header class="top"><div class="wrap"><a class="brand" href="/">丕刀卜己卜人丨廿卜 블로그</a><nav aria-label="주 메뉴"><a href="/coin/">코인별 범위</a><a href="/posts/">글</a><a href="/record/">적중 기록</a><a href="/about/">소개</a></nav></div></header><main id="main" class="wrap"><article class="read"><h1>계산 방법</h1><p>이 사이트의 가격 범위가 어떻게 나오는지, 그리고 어디까지 믿을 수 있는지 설명합니다.</p>
+<h2>한 줄로 말하면</h2>
+<p>최근에 얼마나 흔들렸는지로 앞으로 흔들릴 크기를 가늠하고, 지난 1년 동안 틀린 만큼 폭을 넓혀 줍니다.</p>
+<h2>계산 순서</h2>
+<ol>
+<li>바이낸스 현물 1시간봉을 받습니다. 아직 끝나지 않은 봉은 버립니다.</li>
+<li>최근 24시간, 7일, 30일의 변동성을 각각 구합니다. 주말에는 덜 움직이는 경향이 있어 앞으로 24시간에 주말이 얼마나 섞이는지도 넣습니다.</li>
+<li>이 네 가지로 앞으로의 변동성을 추정합니다. 추정식은 30일마다 다시 맞춥니다.</li>
+<li>지난 1년 동안 같은 방법으로 냈던 예측이 실제와 얼마나 달랐는지 봅니다. 열 번 가운데 여덟 번이 들어오는 폭을 찾아 80% 범위로 씁니다. 통계에서는 이 방법을 등각 예측(conformal prediction)이라고 부릅니다.</li>
+<li>특정 가격에 닿을 확률도 같은 1년 치 기록에서, 그만큼 움직인 날이 얼마나 있었는지 세어 구합니다.</li>
+</ol>
+<h2>어떻게 검증했나</h2>
+<p>2020-09-28부터 하루씩 앞으로 가며 예측했습니다. 매번 그날까지 알 수 있던 자료만 썼고, 결과가 아직 나오지 않은 예측은 폭을 맞추는 데 쓰지 않았습니다. 6개 코인에서 모두 13,499번 예측했고, 80% 범위에 실제로 들어온 비율은 80.5%였습니다. 전체 표는 <a href="/record/">적중 기록</a>에 있습니다.</p>
+<h2>글에 나오는 판정의 뜻</h2>
+<p>지표를 다룬 글에서는 신호가 나온 뒤 오른 비율을 아무 날에나 샀을 때와 비교합니다. 비슷한 시기에 몰려 나온 신호는 한 덩어리로 묶어 계산합니다. 코인들은 같이 움직이기 때문에, 따로 세면 우연이 실력처럼 보이기 쉽습니다.</p>
+<ul>
+<li>우연 범위: 차이가 우연으로도 충분히 나올 수 있는 크기입니다(z 2 미만).</li>
+<li>약한 차이: 우연이라고 보기에는 조금 크지만 믿고 쓰기는 이릅니다(z 2 이상 3 미만). 신호를 수십 가지 세어 보면 이 정도는 몇 개쯤 우연히 나옵니다.</li>
+<li>차이 있음: 우연으로 보기 어려운 크기입니다(z 3 이상).</li>
+</ul>
+<h2>한계</h2>
+<ul>
+<li>오를지 내릴지는 말해 주지 않습니다. 범위의 가운데가 예상 가격이라는 뜻도 아닙니다.</li>
+<li>규제 발표나 해킹처럼 갑작스러운 일은 미리 반영하지 못합니다. 80% 범위라면 다섯 번에 한 번은 벗어나는 것이 정상입니다.</li>
+<li>7일 범위는 단순한 방법보다 나은 점이 거의 없었습니다.</li>
+<li>수수료, 슬리피지, 세금은 넣지 않았습니다.</li>
+<li>지금 남아 있는 큰 코인만 골라 세었습니다. 사라진 코인은 빠져 있어서 과거 수익률이 실제보다 좋아 보일 수 있습니다.</li>
+</ul>
+</article></main><footer><div class="wrap"><p>이 사이트의 숫자는 과거 자료로 계산한 통계이며 투자 권유가 아닙니다. 투자 판단과 책임은 본인에게 있습니다.</p><a href="/about/">소개</a><a href="/method/">계산 방법</a><a href="/privacy/">개인정보처리방침</a><a href="/contact/">문의</a><a href="/rss.xml">RSS</a><p>© 2026 丕刀卜己卜人丨廿卜 블로그</p></div></footer></body></html>
